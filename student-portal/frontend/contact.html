@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Service Portal — Contact</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 1rem; }
+    .contact-info p  { font-size: 1rem; line-height: 1.7; margin-bottom: 2rem; }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+
+    .info-item:hover { box-shadow: var(--shadow-sm); border-color: rgba(232,160,32,0.3); }
+
+    .info-item .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .info-item .info-text strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .info-item .info-text span {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+    }
+
+    .contact-form-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-form-card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-form-card > p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      justify-content: center;
+    }
+
+    @media (max-width: 800px) {
+      .contact-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <div class="brand-icon">🎓</div>
+    Student<span class="accent">Portal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="btn-nav">Admin Login</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ── Page Hero ─────────────────────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span class="current">Contact</span>
+    </nav>
+    <h1>Get in Touch</h1>
+    <p>We're here to help. Send us a message and we'll respond within 24 hours.</p>
+  </div>
+</section>
+
+<!-- ── Contact Section ────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Left: Info -->
+      <div class="contact-info fade-up">
+        <h2>How Can We Help You?</h2>
+        <p>
+          Whether you have a question about our services, need academic guidance, or want to report an issue — our student services team is ready to assist.
+        </p>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Our Location</strong>
+            <span>Block A, Student Services Building<br>University Campus, Maharashtra</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div class="info-text">
+            <strong>Email Address</strong>
+            <span>support@studentportal.edu</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <strong>Phone Number</strong>
+            <span>+91 98765 43210</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <strong>Office Hours</strong>
+            <span>Mon–Fri: 9:00 AM – 5:00 PM<br>Sat: 10:00 AM – 2:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="contact-form-card fade-up delay-1">
+        <h3>Send a Message</h3>
+        <p>Fill in the form below and we'll get back to you as soon as possible.</p>
+
+        <!-- Alert placeholder -->
+        <div id="formAlert" class="alert" role="alert"></div>
+
+        <!-- Contact Form — POST to backend API -->
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name <span style="color:var(--amber)">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="e.g. Rohan Mehta"
+              required
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span style="color:var(--amber)">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="e.g. rohan@email.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message <span style="color:var(--amber)">*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Describe your query or concern in detail…"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">
+            Send Message →
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">Student<span>Portal</span></div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 Student Service Portal. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

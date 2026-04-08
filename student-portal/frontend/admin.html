@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Service Portal — Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: var(--cream); }
+
+    .admin-header {
+      background: var(--navy);
+      padding: 2.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .admin-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -5%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(232,160,32,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .admin-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .admin-top-row h1 { color: var(--white); font-size: clamp(1.6rem, 4vw, 2.2rem); }
+    .admin-top-row p  { color: rgba(255,255,255,0.55); font-size: 0.9rem; margin-top: 0.3rem; }
+
+    .admin-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-refresh {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.88rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+    }
+
+    .btn-refresh:hover { background: rgba(255,255,255,0.2); }
+
+    .btn-logout {
+      background: var(--error);
+      color: var(--white);
+      font-size: 0.88rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      border: none;
+    }
+
+    .btn-logout:hover { background: #c0392b; }
+
+    .admin-content { padding: 2.5rem 0 4rem; }
+
+    /* Table message column — allow wrapping */
+    tbody td:nth-child(4) {
+      max-width: 250px;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      background: var(--amber);
+      color: var(--navy);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0 8px;
+    }
+
+    .table-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .table-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    #loadingSpinner { display: none; }
+
+    #emptyState { display: none; }
+
+    @media (max-width: 700px) {
+      .admin-top-row { flex-direction: column; }
+      .admin-actions { width: 100%; justify-content: flex-start; }
+      .stats-row { flex-direction: row; flex-wrap: wrap; }
+      .stat-card { min-width: calc(50% - 0.75rem); }
+    }
+  </style>
+</head>
+<body id="adminPage">
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <div class="brand-icon">🎓</div>
+    Student<span class="accent">Portal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="btn-nav">Admin Login</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ── Admin Header ───────────────────────────────────────────── -->
+<div class="admin-header">
+  <div class="container">
+    <div class="admin-top-row">
+      <div>
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>›</span>
+          <span class="current">Admin Dashboard</span>
+        </nav>
+        <h1>Admin Dashboard</h1>
+        <p>View and manage all student contact submissions.</p>
+      </div>
+      <div class="admin-actions">
+        <button class="btn-refresh" onclick="loadContacts()">↻ Refresh</button>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Dashboard Content ──────────────────────────────────────── -->
+<div class="admin-content">
+  <div class="container">
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="totalCount">—</div>
+        <div class="stat-label">Total Submissions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="todayCount">—</div>
+        <div class="stat-label">Today's Submissions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">✓</div>
+        <div class="stat-label">Server Status</div>
+      </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-header-row">
+      <div class="table-title">
+        Contact Submissions
+        <span class="count-badge" id="totalCount2">0</span>
+      </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" style="text-align:center;padding:3rem;">
+      <div class="spinner"></div>
+      <p style="color:var(--text-light);font-size:0.9rem;margin-top:0.5rem;">Loading submissions…</p>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>Submitted At</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="contactsBody">
+          <!-- Rows inserted dynamically by script.js -->
+        </tbody>
+      </table>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h3 style="margin-bottom:0.5rem;">No Submissions Yet</h3>
+        <p>When students submit the contact form, their messages will appear here.</p>
+        <a href="contact.html" class="btn btn-outline" style="margin-top:1.5rem;">
+          Go to Contact Page
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Footer ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">Student<span>Portal</span></div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 Student Service Portal. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Sync count badge under table title
+  const observer = new MutationObserver(() => {
+    const mainCount = document.getElementById('totalCount');
+    const badge     = document.getElementById('totalCount2');
+    if (mainCount && badge) badge.textContent = mainCount.textContent;
+
+    // Count today's submissions
+    const rows = document.querySelectorAll('#contactsBody tr');
+    const today = new Date().toDateString();
+    let todayCount = 0;
+
+    rows.forEach(row => {
+      const dateCell = row.querySelector('td:nth-child(5) .badge');
+      if (dateCell) {
+        const cellDate = new Date(dateCell.textContent).toDateString();
+        if (cellDate === today) todayCount++;
+      }
+    });
+
+    const todayEl = document.getElementById('todayCount');
+    if (todayEl) todayEl.textContent = todayCount;
+  });
+
+  const tbody = document.getElementById('contactsBody');
+  if (tbody) observer.observe(tbody, { childList: true });
+</script>
+</body>
+</html>

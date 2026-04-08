@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Service Portal — Admin Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .login-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    /* Decorative background circles */
+    .login-wrapper::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      right: -15%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(232,160,32,0.1) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .login-wrapper::after {
+      content: '';
+      position: fixed;
+      bottom: -25%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(232,160,32,0.07) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .login-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .login-logo {
+      width: 72px;
+      height: 72px;
+      background: var(--navy);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.25rem;
+      border: 3px solid var(--amber);
+      box-shadow: 0 8px 24px rgba(13,27,42,0.2);
+    }
+
+    .login-header h2 { margin-bottom: 0.4rem; }
+    .login-header p  { color: var(--text-light); font-size: 0.9rem; }
+
+    .login-form .form-group { margin-bottom: 1.4rem; }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 3rem;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: var(--text-light);
+      font-size: 1.1rem;
+      background: none;
+      border: none;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .toggle-password:hover { color: var(--navy); }
+
+    .login-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 1rem;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .hint-box {
+      background: rgba(232,160,32,0.08);
+      border: 1px solid rgba(232,160,32,0.25);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-top: 1.75rem;
+      text-align: center;
+    }
+
+    .hint-box p {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+    }
+
+    .hint-box strong { color: var(--navy); }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--text-light);
+      font-size: 0.88rem;
+      transition: var(--transition);
+    }
+
+    .back-link:hover { color: var(--navy); }
+
+    footer { background: rgba(0,0,0,0.2); }
+    footer .footer-brand, footer .footer-copy, footer .footer-links a { color: rgba(255,255,255,0.5); }
+    footer .footer-links a:hover { color: var(--amber); }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav class="navbar" style="background:rgba(0,0,0,0.3);backdrop-filter:blur(10px);">
+  <a href="index.html" class="navbar-brand">
+    <div class="brand-icon">🎓</div>
+    Student<span class="accent">Portal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ── Login Form ─────────────────────────────────────────────── -->
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">🔐</div>
+      <h2>Admin Login</h2>
+      <p>Sign in to access the student submissions dashboard.</p>
+    </div>
+
+    <!-- Alert placeholder -->
+    <div id="loginAlert" class="alert" role="alert"></div>
+
+    <form id="loginForm" class="login-form" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter your username"
+          required
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            onclick="togglePassword()"
+            title="Toggle password visibility"
+          >👁</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary login-btn">
+        Sign In →
+      </button>
+    </form>
+
+    <!-- Credentials hint for demo -->
+    <div class="hint-box">
+      <p>Demo credentials: <strong>Username:</strong> admin &nbsp;|&nbsp; <strong>Password:</strong> 1234</p>
+    </div>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+</div>
+
+<!-- ── Footer ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">Student<span>Portal</span></div>
+      <p class="footer-copy">© 2025 Student Service Portal. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Toggle password visibility
+  function togglePassword() {
+    const input = document.getElementById('password');
+    const btn   = document.querySelector('.toggle-password');
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁';
+    }
+  }
+
+  // If already logged in, go straight to admin
+  if (sessionStorage.getItem('isLoggedIn') === 'true') {
+    window.location.href = 'admin.html';
+  }
+</script>
+</body>
+</html>

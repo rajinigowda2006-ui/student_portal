@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Service Portal — Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Hero ─────────────────────────────────────────────── */
+    .hero {
+      background: var(--navy);
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -15%;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(232,160,32,0.14) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(232,160,32,0.07) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,160,32,0.15);
+      border: 1px solid rgba(232,160,32,0.3);
+      color: var(--amber-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.4rem 1.1rem;
+      border-radius: 50px;
+      margin-bottom: 1.75rem;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .hero-tag::before { content: '★'; font-size: 0.7rem; }
+
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.1;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .hero-desc {
+      color: rgba(255,255,255,0.62);
+      font-size: 1.1rem;
+      margin-top: 1.25rem;
+      max-width: 520px;
+      line-height: 1.7;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .metric .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--amber);
+      line-height: 1;
+    }
+
+    .metric .lbl {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-top: 0.3rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Features ─────────────────────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover::after { transform: scaleX(1); }
+    .feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+
+    .feature-card h3 { margin-bottom: 0.6rem; font-size: 1.15rem; }
+    .feature-card p  { font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── CTA Banner ───────────────────────────────────────── */
+    .cta-banner {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(232,160,32,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-banner h2 { color: var(--white); position: relative; }
+    .cta-banner p  { color: rgba(255,255,255,0.6); margin: 0.75rem auto 2rem; max-width: 480px; position: relative; }
+    .cta-banner .btn { position: relative; }
+
+    @media (max-width: 700px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-metrics  { gap: 1.5rem; }
+      .metric .num   { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <div class="brand-icon">🎓</div>
+    Student<span class="accent">Portal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="btn-nav">Admin Login</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">Welcome to our Portal</div>
+      <h1>Your Academic Journey<br>Starts <em>Here</em></h1>
+      <p class="hero-desc">
+        One centralized platform for all student services — admissions, academics,
+        support and more. Navigate university life with confidence.
+      </p>
+      <div class="hero-actions">
+        <a href="services.html" class="btn btn-primary">Explore Services →</a>
+        <a href="contact.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.3);">Contact Us</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><div class="num">5,000+</div><div class="lbl">Students Served</div></div>
+        <div class="metric"><div class="num">12+</div><div class="lbl">Services Offered</div></div>
+        <div class="metric"><div class="num">98%</div><div class="lbl">Satisfaction Rate</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ────────────────────────────────────────────────── -->
+<section class="section" style="background:#fff;">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Why Choose Us</div>
+      <h2>Everything You Need,<br>In One Place</h2>
+      <div class="divider"></div>
+      <p>Our portal is built to make academic life easier for every student.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <div class="icon-box">📋</div>
+        <h3>Easy Enrollment</h3>
+        <p>Register for courses, manage schedules, and track academic progress all from one streamlined dashboard.</p>
+      </div>
+      <div class="feature-card fade-up delay-1">
+        <div class="icon-box">💡</div>
+        <h3>Academic Support</h3>
+        <p>Connect with advisors, tutors, and mentors who are dedicated to helping you succeed in your studies.</p>
+      </div>
+      <div class="feature-card fade-up delay-2">
+        <div class="icon-box">💰</div>
+        <h3>Financial Aid</h3>
+        <p>Apply for scholarships, track fee payments, and get help navigating financial support opportunities.</p>
+      </div>
+      <div class="feature-card fade-up delay-1">
+        <div class="icon-box">🏛️</div>
+        <h3>Campus Life</h3>
+        <p>Discover clubs, events, housing options, and all the extracurricular activities available to you.</p>
+      </div>
+      <div class="feature-card fade-up delay-2">
+        <div class="icon-box">📞</div>
+        <h3>24/7 Help Desk</h3>
+        <p>Our support team is ready to help with any questions or issues you may face throughout your journey.</p>
+      </div>
+      <div class="feature-card fade-up delay-3">
+        <div class="icon-box">📜</div>
+        <h3>Document Centre</h3>
+        <p>Request transcripts, certificates, and official letters easily — delivered fast, digitally or by post.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ──────────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <h2>Have a Question or Need Help?</h2>
+      <p>Fill out our contact form and a member of our student services team will get back to you within 24 hours.</p>
+      <a href="contact.html" class="btn btn-primary" style="font-size:1rem;padding:0.9rem 2.2rem;">
+        Get in Touch →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">Student<span>Portal</span></div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 Student Service Portal. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

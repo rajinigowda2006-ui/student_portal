@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Service Portal — About</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .team-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.25rem;
+      border: 3px solid var(--amber);
+    }
+
+    .team-card h4 { margin-bottom: 0.25rem; }
+    .team-card .role { color: var(--amber); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .team-card p { font-size: 0.88rem; }
+
+    .mission-block {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-block::before {
+      content: '"';
+      position: absolute;
+      top: -0.5rem;
+      left: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 9rem;
+      color: rgba(232,160,32,0.15);
+      line-height: 1;
+    }
+
+    .mission-block blockquote {
+      position: relative;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.6;
+    }
+
+    .mission-block cite {
+      display: block;
+      margin-top: 1.5rem;
+      color: var(--amber);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .value-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .value-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(232,160,32,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .value-item h4 { margin-bottom: 0.3rem; font-size: 1rem; }
+    .value-item p  { font-size: 0.87rem; }
+
+    @media (max-width: 700px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <div class="brand-icon">🎓</div>
+    Student<span class="accent">Portal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="btn-nav">Admin Login</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ── Page Hero ─────────────────────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span class="current">About</span>
+    </nav>
+    <h1>About Our Portal</h1>
+    <p>Dedicated to empowering students with seamless access to university services.</p>
+  </div>
+</section>
+
+<!-- ── Mission ───────────────────────────────────────────────── -->
+<section class="section" style="background:#fff;">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:3rem;">
+      <div>
+        <div class="label" style="display:inline-block;background:rgba(232,160,32,0.15);color:var(--amber);font-size:0.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:0.35rem 1rem;border-radius:50px;margin-bottom:1rem;border:1px solid rgba(232,160,32,0.3);">Our Mission</div>
+        <h2>Simplifying University Life for Every Student</h2>
+        <div class="divider" style="margin:1rem 0;"></div>
+        <p style="margin-bottom:1rem;font-size:1.02rem;line-height:1.8;">
+          Founded in 2020, the Student Service Portal was created with a single mission — to break down the barriers between students and the resources they need to thrive.
+        </p>
+        <p style="font-size:1.02rem;line-height:1.8;">
+          We believe every student deserves easy, fast, and stress-free access to academic support, financial guidance, campus services, and more — all in one beautifully simple interface.
+        </p>
+        <div style="display:flex;gap:2rem;margin-top:2rem;">
+          <div><div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--navy);">2020</div><div style="font-size:0.82rem;color:var(--text-light);margin-top:0.2rem;">Founded</div></div>
+          <div><div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--navy);">50+</div><div style="font-size:0.82rem;color:var(--text-light);margin-top:0.2rem;">Staff Members</div></div>
+          <div><div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--navy);">24/7</div><div style="font-size:0.82rem;color:var(--text-light);margin-top:0.2rem;">Support</div></div>
+        </div>
+      </div>
+      <div class="mission-block">
+        <blockquote>
+          "Education is not the filling of a pail, but the lighting of a fire. We exist to keep that fire burning."
+          <cite>— Student Portal Team</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Values ────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Our Core Values</div>
+      <h2>What We Stand For</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="values-grid">
+      <div class="value-item fade-up">
+        <div class="value-icon">🎯</div>
+        <div>
+          <h4>Student-First Approach</h4>
+          <p>Every decision we make starts with one question: how does this benefit the student?</p>
+        </div>
+      </div>
+      <div class="value-item fade-up delay-1">
+        <div class="value-icon">🔒</div>
+        <div>
+          <h4>Privacy & Security</h4>
+          <p>We protect student data with enterprise-grade security and transparent privacy practices.</p>
+        </div>
+      </div>
+      <div class="value-item fade-up delay-2">
+        <div class="value-icon">⚡</div>
+        <div>
+          <h4>Fast & Reliable</h4>
+          <p>Our systems are built for speed and uptime — no more waiting in queues or dealing with slow processes.</p>
+        </div>
+      </div>
+      <div class="value-item fade-up delay-3">
+        <div class="value-icon">🌍</div>
+        <div>
+          <h4>Inclusive Access</h4>
+          <p>Designed to be accessible to all students, regardless of background, ability, or device.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Team ──────────────────────────────────────────────────── -->
+<section class="section" style="background:#fff;">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Meet the Team</div>
+      <h2>The People Behind the Portal</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3">
+      <div class="team-card fade-up">
+        <div class="avatar">👩‍💼</div>
+        <h4>Dr. Priya Sharma</h4>
+        <div class="role">Director of Student Services</div>
+        <p>15 years of experience in higher education administration and student welfare.</p>
+      </div>
+      <div class="team-card fade-up delay-1">
+        <div class="avatar">👨‍💻</div>
+        <h4>Arjun Patel</h4>
+        <div class="role">Lead Developer</div>
+        <p>Full-stack engineer who built and maintains the portal's technology infrastructure.</p>
+      </div>
+      <div class="team-card fade-up delay-2">
+        <div class="avatar">👩‍🏫</div>
+        <h4>Ms. Kavya Nair</h4>
+        <div class="role">Academic Advisor</div>
+        <p>Dedicated to helping students plan their academic paths and achieve their goals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">Student<span>Portal</span></div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 Student Service Portal. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

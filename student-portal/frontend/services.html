@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Service Portal — Services</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(232,160,32,0.3);
+    }
+
+    .service-card .card-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--amber), var(--amber-light));
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card h3 { margin-bottom: 0.6rem; font-size: 1.2rem; }
+    .service-card p  { font-size: 0.9rem; margin-bottom: 1.25rem; line-height: 1.7; }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .service-list li {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-list li::before {
+      content: '✓';
+      color: var(--amber);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--amber) 0%, var(--amber-light) 100%);
+      z-index: 0;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--amber);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      border: 3px solid var(--amber);
+    }
+
+    .step h4 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .step p  { font-size: 0.83rem; }
+
+    @media (max-width: 900px) {
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .process-steps::before { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <div class="brand-icon">🎓</div>
+    Student<span class="accent">Portal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="btn-nav">Admin Login</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ── Page Hero ─────────────────────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span class="current">Services</span>
+    </nav>
+    <h1>Our Services</h1>
+    <p>A comprehensive suite of academic and administrative services designed for you.</p>
+  </div>
+</section>
+
+<!-- ── Services Grid ──────────────────────────────────────────── -->
+<section class="section" style="background:#fff;">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">What We Offer</div>
+      <h2>12 Services to Support Your Journey</h2>
+      <div class="divider"></div>
+      <p>From enrolment to graduation — we're here at every step.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="service-card fade-up">
+        <div class="card-accent"></div>
+        <div class="service-icon">📝</div>
+        <h3>Admissions & Enrolment</h3>
+        <p>Streamlined process to apply, register, and enrol in courses each semester.</p>
+        <ul class="service-list">
+          <li>Online application portal</li>
+          <li>Document submission</li>
+          <li>Status tracking</li>
+          <li>Enrolment confirmation</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up delay-1">
+        <div class="card-accent"></div>
+        <div class="service-icon">📚</div>
+        <h3>Academic Records</h3>
+        <p>Access and manage all your academic history, grades, and course completions.</p>
+        <ul class="service-list">
+          <li>Transcript requests</li>
+          <li>Grade reports</li>
+          <li>Credit transfer</li>
+          <li>Degree audit</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up delay-2">
+        <div class="card-accent"></div>
+        <div class="service-icon">💰</div>
+        <h3>Financial Aid</h3>
+        <p>Navigate scholarships, bursaries, and loan programs available to eligible students.</p>
+        <ul class="service-list">
+          <li>Scholarship applications</li>
+          <li>Bursary assessment</li>
+          <li>Fee payment plans</li>
+          <li>Financial counselling</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up delay-1">
+        <div class="card-accent"></div>
+        <div class="service-icon">🏠</div>
+        <h3>Campus Housing</h3>
+        <p>Find and apply for on-campus accommodation that fits your needs and budget.</p>
+        <ul class="service-list">
+          <li>Room applications</li>
+          <li>Accommodation portal</li>
+          <li>Maintenance requests</li>
+          <li>Roommate matching</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up delay-2">
+        <div class="card-accent"></div>
+        <div class="service-icon">🩺</div>
+        <h3>Health & Wellbeing</h3>
+        <p>Access campus health services, counselling, and wellness programs.</p>
+        <ul class="service-list">
+          <li>Medical appointments</li>
+          <li>Counselling sessions</li>
+          <li>Wellness workshops</li>
+          <li>Mental health support</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up delay-3">
+        <div class="card-accent"></div>
+        <div class="service-icon">💼</div>
+        <h3>Career Services</h3>
+        <p>Prepare for professional life with career guidance, internships, and job placements.</p>
+        <ul class="service-list">
+          <li>Resume building</li>
+          <li>Internship listings</li>
+          <li>Career workshops</li>
+          <li>Campus recruitment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works ───────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">How It Works</div>
+      <h2>Simple Steps to Get Support</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="process-steps">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <h4>Create Account</h4>
+        <p>Register with your student ID to access all portal features.</p>
+      </div>
+      <div class="step fade-up delay-1">
+        <div class="step-num">2</div>
+        <h4>Select Service</h4>
+        <p>Browse our catalogue and select the service you need.</p>
+      </div>
+      <div class="step fade-up delay-2">
+        <div class="step-num">3</div>
+        <h4>Submit Request</h4>
+        <p>Fill out the relevant form or application digitally.</p>
+      </div>
+      <div class="step fade-up delay-3">
+        <div class="step-num">4</div>
+        <h4>Get Support</h4>
+        <p>Our team processes your request and responds promptly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ──────────────────────────────────────────────────────── -->
+<section class="section" style="background:#fff;padding-top:0;">
+  <div class="container">
+    <div style="background:var(--cream-dark);border-radius:var(--radius-lg);padding:3rem;text-align:center;border:1px solid var(--border);">
+      <h2>Ready to Get Started?</h2>
+      <p style="margin:0.75rem auto 2rem;max-width:480px;">Have questions about a specific service? Our team is here to help you navigate your options.</p>
+      <a href="contact.html" class="btn btn-secondary">Contact Support →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">Student<span>Portal</span></div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 Student Service Portal. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
